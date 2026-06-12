@@ -22,14 +22,6 @@ Python 3.10+ is required for the salary lookup tool. Check with:
 python --version
 ```
 
-### Bun (for job search tools)
-
-The Danish job portal CLIs are written in TypeScript and run with Bun:
-
-```bash
-curl -fsSL https://bun.sh/install | bash
-```
-
 ### LaTeX (for compiling CVs and cover letters)
 
 Install a LaTeX distribution to compile the generated `.tex` files to PDF:
@@ -49,15 +41,7 @@ cd ai-job-search
 
 Or manually: fork on GitHub, then clone your fork.
 
-## 3. Install job search CLI dependencies
-
-```bash
-for tool in jobbank-search jobdanmark-search jobindex-search jobnet-search; do
-  cd .agents/skills/$tool/cli && bun install && cd ../../../..
-done
-```
-
-## 4. Run the setup interview
+## 3. Run the setup interview
 
 Start Claude Code in the repository:
 
@@ -103,7 +87,7 @@ You can update specific sections later:
 
 The `--section search` option is especially useful as your priorities evolve. It re-runs the search configuration interview and suggests role types you may not have considered based on your full profile.
 
-## 5. Optional: Set up salary benchmarking
+## 4. Optional: Set up salary benchmarking
 
 If you have salary data (from a union, salary survey, Glassdoor, or personal research):
 
@@ -116,12 +100,12 @@ If you have salary data (from a union, salary survey, Glassdoor, or personal res
 
 This creates `salary_data.json` which the `/apply` workflow uses for salary benchmarking. If you skip this step, salary lookup is simply omitted.
 
-## 6. Test the workflow
+## 5. Test the workflow
 
-Find a job posting you're interested in, then:
+Find a job posting you're interested in (Computrabajo, Elempleo, LinkedIn, etc.), then:
 
 ```
-/apply https://jobindex.dk/job/1234567
+/apply https://computrabajo.com.co/ofertas-trabajo/oferta-...
 ```
 
 Or paste the job description directly:
@@ -137,7 +121,7 @@ Claude will:
 4. Have a reviewer agent critique the drafts
 5. Revise and present the final output
 
-## 7. Compile your documents
+## 6. Compile your documents
 
 After `/apply` creates the LaTeX files:
 
@@ -153,9 +137,6 @@ cd cover_letters && xelatex cover_<company>_<role>.tex && cd ..
 
 ### "salary_data.json not found"
 This is expected if you haven't set up salary benchmarking. The `/apply` workflow skips this step automatically.
-
-### Job search CLI tools not working
-Make sure Bun is installed and you ran `bun install` in each CLI directory. The tools require network access to fetch job listings.
 
 ### LaTeX compilation errors
 - CV: uses `lualatex` (pdflatex often fails on modern MiKTeX with `fontawesome5` font-expansion errors; lualatex handles the same sources cleanly)
